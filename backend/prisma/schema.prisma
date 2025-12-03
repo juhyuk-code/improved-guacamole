@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  threadsUserId String   @unique
+  username      String
+  accessToken   String
+  refreshToken  String?
+  tokenExpiry   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  automations   Automation[]
+  activityLogs  ActivityLog[]
+}
+
+model Automation {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  type        AutomationType
+  status      AutomationStatus @default(ACTIVE)
+
+  // Target configuration
+  targetType  TargetType
+  targetValue String   // username or hashtag/keyword
+
+  // Reply configuration (for auto-reply)
+  replyMessage String?
+  replyDelay   Int?     // delay in seconds before replying
+
+  // DM configuration (for DM automation)
+  dmMessage    String?
+
+  // Settings
+  maxPerDay    Int      @default(50)
+  usedToday    Int      @default(0)
+  lastReset    DateTime @default(now())
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId, status])
+}
+
+model ActivityLog {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  automationId  String?
+  action        String
+  targetUser    String?
+  targetPost    String?
+  status        String
+  message       String?
+
+  createdAt     DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+enum AutomationType {
+  AUTO_REPLY
+  AUTO_DM
+}
+
+enum AutomationStatus {
+  ACTIVE
+  PAUSED
+  DISABLED
+}
+
+enum TargetType {
+  ACCOUNT
+  TOPIC
+}

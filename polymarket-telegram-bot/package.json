@@ -1,0 +1,35 @@
+{
+  "name": "polymarket-telegram-bot",
+  "version": "1.0.0",
+  "description": "Telegram bot that alerts on high-upside bets from newly funded Polymarket accounts",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "lint": "eslint src/**/*.ts"
+  },
+  "keywords": [
+    "polymarket",
+    "telegram",
+    "bot",
+    "crypto",
+    "prediction-markets"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.2",
+    "dotenv": "^16.3.1",
+    "ethers": "^6.9.0",
+    "node-cron": "^3.0.3",
+    "node-telegram-bot-api": "^0.64.0",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.4",
+    "@types/node-cron": "^3.0.11",
+    "@types/node-telegram-bot-api": "^0.64.1",
+    "tsx": "^4.6.2",
+    "typescript": "^5.3.3"
+  }
+}

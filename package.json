@@ -4,14 +4,18 @@
   "private": true,
   "workspaces": [
     "backend",
-    "frontend"
+    "frontend",
+    "polymarket-telegram-bot"
   ],
   "scripts": {
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:backend": "npm run dev --workspace=backend",
     "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:polymarket-bot": "npm run dev --workspace=polymarket-telegram-bot",
     "build": "npm run build --workspace=backend && npm run build --workspace=frontend",
-    "start": "npm run start --workspace=backend"
+    "build:polymarket-bot": "npm run build --workspace=polymarket-telegram-bot",
+    "start": "npm run start --workspace=backend",
+    "start:polymarket-bot": "npm run start --workspace=polymarket-telegram-bot"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
